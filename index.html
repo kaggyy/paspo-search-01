@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>高校検索</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, 'Hiragino Sans', sans-serif;
+      background: #c8cdd0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===== Phone frame ===== */
+    .phone {
+      max-width: 390px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+
+    /* ===== Header ===== */
+    .header {
+      background: #f8faf9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px 12px 16px;
+      box-shadow: 0 2px 2.5px rgba(0,0,0,0.10);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 25px;
+    }
+    .hamburger {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5.5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .hamburger span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background: #232323;
+      border-radius: 1px;
+    }
+
+    /* ===== Main Content ===== */
+    .content {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: relative;
+      padding-bottom: 40px;
+    }
+
+    /* Title row */
+    .title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .page-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: #232323;
+      line-height: 1.5;
+      letter-spacing: 0.48px;
+    }
+    .close-btn {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    /* ===== Field Group ===== */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #232323;
+      line-height: 1.5;
+      letter-spacing: 0.3px;
+    }
+
+    /* Text input */
+    .input-text {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #232323;
+      line-height: 1.9;
+      letter-spacing: 0.32px;
+      font-family: inherit;
+      outline: none;
+      -webkit-appearance: none;
+      transition: border-color 0.15s;
+    }
+    .input-text:focus { border-color: #9e9e9e; }
+    .input-text::placeholder { color: #757575; }
+
+    /* Select wrapper */
+    .select-wrap {
+      position: relative;
+    }
+    .input-select {
+      width: 100%;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 6px 36px 6px 10px;
+      font-size: 16px;
+      font-weight: 400;
+      color: #232323;
+      line-height: 1.9;
+      letter-spacing: 0.32px;
+      font-family: inherit;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .input-select:focus { border-color: #9e9e9e; }
+    .input-select.is-placeholder { color: #757575; }
+    .input-select:disabled {
+      background: #fafafa;
+      color: #bdbdbd;
+      cursor: default;
+    }
+    .select-arrow {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      width: 16px;
+      height: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== Results ===== */
+    .results-label {
+      font-size: 15px;
+      font-weight: 500;
+      color: #232323;
+      line-height: 1.5;
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+    }
+    .results-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .result-card {
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    .result-card:hover {
+      background: #edf0ef;
+    }
+    .result-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #232323;
+      line-height: 1.5;
+      letter-spacing: 0.28px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .result-addr {
+      font-size: 14px;
+      font-weight: 400;
+      color: #424242;
+      line-height: 1.5;
+      letter-spacing: 0.28px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .empty-msg {
+      text-align: center;
+      padding: 24px 0;
+      font-size: 13px;
+      color: #757575;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="phone">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <img src="logo.svg" alt="Paspo" height="25" />
+    </div>
+    <button class="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Title -->
+    <h1 class="page-title">高校検索</h1>
+
+    <!-- 高校名 -->
+    <div class="field-group">
+      <label class="field-label" for="q-name">高校名で検索</label>
+      <input class="input-text" id="q-name" type="text" placeholder="高校名を入力してください" autocomplete="off" />
+    </div>
+
+    <!-- 住所 -->
+    <div class="field-group">
+      <label class="field-label">住所で検索</label>
+      <div class="select-wrap">
+        <select class="input-select is-placeholder" id="q-pref">
+          <option value="">都道府県</option>
+        </select>
+        <div class="select-arrow">
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1L5 5L9 1" stroke="#757575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <div class="select-wrap">
+        <select class="input-select is-placeholder" id="q-city" disabled>
+          <option value="">市区町村</option>
+        </select>
+        <div class="select-arrow">
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1L5 5L9 1" stroke="#757575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分野 -->
+    <div class="field-group">
+      <label class="field-label" for="q-field">分野で検索</label>
+      <div class="select-wrap">
+        <select class="input-select is-placeholder" id="q-field">
+          <option value="">選択してください</option>
+        </select>
+        <div class="select-arrow">
+          <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+            <path d="M1 1L5 5L9 1" stroke="#757575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- 検索結果 -->
+    <div class="field-group">
+      <p class="results-label" id="results-label">検索結果（0）</p>
+      <div class="results-list" id="list"></div>
+    </div>
+
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+  const state = { name: '', pref: '', city: '', field: '' };
+
+  // 都道府県初期化
+  const prefSel = document.getElementById('q-pref');
+  const citySel = document.getElementById('q-city');
+  Object.keys(PREFECTURES).forEach(p => {
+    prefSel.appendChild(new Option(p, p));
+  });
+
+  prefSel.addEventListener('change', () => {
+    state.pref = prefSel.value;
+    state.city = '';
+    citySel.innerHTML = '<option value="">市区町村</option>';
+    if (state.pref) {
+      citySel.disabled = false;
+      PREFECTURES[state.pref].forEach(c => citySel.appendChild(new Option(c, c)));
+    } else {
+      citySel.disabled = true;
+    }
+    refreshStyle(prefSel);
+    refreshStyle(citySel);
+    render();
+  });
+
+  citySel.addEventListener('change', () => {
+    state.city = citySel.value;
+    refreshStyle(citySel);
+    render();
+  });
+
+  // 分野初期化
+  const fieldSel = document.getElementById('q-field');
+  FIELDS.forEach(f => fieldSel.appendChild(new Option(f, f)));
+  fieldSel.addEventListener('change', () => {
+    state.field = fieldSel.value;
+    refreshStyle(fieldSel);
+    render();
+  });
+
+  // 高校名
+  const nameInput = document.getElementById('q-name');
+  nameInput.addEventListener('input', () => {
+    state.name = nameInput.value.trim();
+    render();
+  });
+
+function refreshStyle(el) {
+    if (!el.value || el.disabled) {
+      el.classList.add('is-placeholder');
+    } else {
+      el.classList.remove('is-placeholder');
+    }
+  }
+
+  function filterSchools() {
+    return SCHOOLS.filter(s => {
+      if (state.name && !s.name.includes(state.name)) return false;
+      if (state.pref && s.pref !== state.pref) return false;
+      if (state.city && s.city !== state.city) return false;
+      if (state.field && !s.fields.includes(state.field)) return false;
+      return true;
+    });
+  }
+
+  function esc(str) {
+    return str.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  }
+
+  const listEl = document.getElementById('list');
+  const labelEl = document.getElementById('results-label');
+
+  function hasFilter() {
+    return state.name || state.pref || state.city || state.field;
+  }
+
+  function render() {
+    if (!hasFilter()) {
+      labelEl.textContent = '検索結果（0）';
+      listEl.innerHTML = '';
+      return;
+    }
+
+    const results = filterSchools();
+    labelEl.textContent = `検索結果（${results.length}）`;
+
+    if (results.length === 0) {
+      listEl.innerHTML = '<p class="empty-msg">条件に合う高校が見つかりませんでした。<br>条件を変えてお試しください。</p>';
+      return;
+    }
+
+    listEl.innerHTML = results.map(s => `
+      <div class="result-card">
+        <div class="result-name">${esc(s.name)}</div>
+        <div class="result-addr">${esc(s.pref)}${esc(s.city)}</div>
+      </div>
+    `).join('');
+  }
+
+  render();
+</script>
+</body>
+</html>
